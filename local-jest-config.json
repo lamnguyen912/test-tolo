@@ -1,0 +1,28 @@
+{
+  "testTimeout": 240000,
+  "preset": "ts-jest",
+  "moduleNameMapper": {
+    "@everestsystems/content-core/lib/tests": "<rootDir>/fuse/src/rep/everest.base.test/local/jest/ui/content-core-setup-test.ui.ts",
+    "@everestsystems/content-core/lib/runtime/loader": "<rootDir>/fuse/src/rep/everest.base.test/local/jest/ui/content-core-runtime-loader.ui.ts",
+    "source-map-support/register": "identity-obj-proxy",
+    "@src/(.*)": "<rootDir>/fuse/src/$1",
+    "@pkg/everest.appserver(.*)": "<rootDir>/fuse/src/pkg_types/everest.appserver$1",
+    "@pkg/(.*)": "<rootDir>/fuse/src/rep/$1"
+  },
+  "testMatch": ["<rootDir>/fuse/src/**/*.(ui|unit).spec.ts"],
+  "testPathIgnorePatterns": [".*/node_modules/.*"],
+  "transform": {
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        "isolatedModules": true,
+        "tsconfig": {}
+      }
+    ]
+  },
+  "globals": {
+    "window": {
+      "everestLibs": {}
+    }
+  }
+}
